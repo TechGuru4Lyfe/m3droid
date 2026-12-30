@@ -1,0 +1,35 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Android packages
+        run: |
+          set +o pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" > /dev/null
+      - name: Build signed APK
+        env:
+          KEY_B64: ${{ secrets.M3_KEYSTORE_B64 }}
+          M3_KEY_PASSWORD: ${{ secrets.M3_KEY_PASSWORD }}
+          M3_KEYSTORE: ${{ runner.temp }}/release.p12
+        run: |
+          test -n "$KEY_B64" || { echo "Run ./setup-release.sh first"; exit 1; }
+          echo "$KEY_B64" | base64 -d > "$M3_KEYSTORE"
+          ./gradlew --no-daemon assembleRelease
+          rm -f "$M3_KEYSTORE"
+          cp app/build/outputs/apk/release/app-release.apk "m3droid-${GITHUB_REF_NAME#v}.apk"
+          sha256sum m3droid-*.apk | tee SHA256.txt
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" m3droid-*.apk SHA256.txt --draft --verify-tag --title "m3droid ${GITHUB_REF_NAME#v}" --notes-file RELEASE_NOTES.md

@@ -15,9 +15,14 @@ Google's SDK license applies to those files; do not redistribute them with the a
 ## Build
 Needs Android SDK 36, NDK 28.2.13676358, CMake 3.22.1 and JDK 17+. Set `sdk.dir` in `local.properties`, then:
 
-    gradle assembleRelease
+    ./gradlew assembleRelease
 
-The release build is signed with the debug key. Use your own key before publishing.
+Without a key of your own the build is signed with the debug key, which is only for testing.
+
+## Release
+Run `./setup-release.sh` once to create a signing key and store it in the repository's secrets. Then push a tag such as `v1.0`: GitHub Actions builds the signed APK and puts it in a draft release.
+
+The code was written with Claude (AI).
 
 ## Known limits
 - Google services from 2007 (Maps tiles, sign-in, chat) are offline for good.
