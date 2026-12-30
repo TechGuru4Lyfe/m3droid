@@ -1,0 +1,23 @@
+<resources>
+    <string name="setup_title">Android, Kasım 2007</string>
+    <string name="setup_text">m3droid, halka açılan ilk Android olan m3-rc20\'yi bu uygulamanın içinde çalıştırır.\n\nSistem dosyaları uygulamada bulunmaz. Bir kez Google\'ın kendi sunucusundan indirilir (57 MB) ve doğrulanır. Bu dosyalar için Google\'ın SDK lisansı geçerlidir.</string>
+    <string name="setup_go">İndir ve başlat</string>
+    <string name="downloading">İndiriliyor… %%%1$d</string>
+    <string name="unpacking">Doğrulanıyor ve açılıyor…</string>
+    <string name="failed">Olmadı: %1$s</string>
+    <string name="hint">İlk açılış biraz daha uzun sürer. Alttaki noktalar klavye, görünüm ve diğer seçenekleri açar.</string>
+    <string name="fake_call">%1$s için taklit arama: gerçekte kimse aranmıyor</string>
+    <string name="p_keyboard">Klavye</string>
+    <string name="p_pad_on">Yön tuşlarını göster</string>
+    <string name="p_pad_off">Yön tuşlarını gizle</string>
+    <string name="p_look">Telefon görünümü</string>
+    <string name="p_call">Gelen arama taklidi yap</string>
+    <string name="p_restart">Android m3\'ü yeniden başlat</string>
+    <string name="p_wipe">m3 verisini sil</string>
+    <string name="p_about">Hakkında</string>
+    <string name="wipe_ask">m3 içindeki kişiler, ayarlar ve diğer her şey silinecek. Bu geri alınamaz.</string>
+    <string name="call_from">Arayan numara</string>
+    <string name="call_go">Çaldır</string>
+    <string name="about">Bir ARM926 işlemciyi ve 2007\'nin "Goldfish" kartını öykünür. Web sayfaları m3\'ün tarayıcısına uygulamanın içindeki bir ağ geçidinden ulaşır. Geçit sayfaları HTTPS ile alıp sadeleştirir. m3 içinde bağlantılar http olarak görünür.\n\nAramalar taklittir. m3droid\'in Google ile bağlantısı yoktur.</string>
+    <string-array name="looks"><item>Tam ekran</item><item>Sooner (klavyeli telefon)</item><item>Kırmızı dokunmatik telefon</item></string-array>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">m3droid</string>
+    <string name="setup_title">Android, November 2007</string>
+    <string name="setup_text">m3droid runs m3-rc20, the first Android released to the public, inside this app.\n\nThe system files are not part of the app. They are downloaded once from Google\'s own server (57 MB) and checked, and Google\'s SDK license applies to them.</string>
+    <string name="setup_go">Download and start</string>
+    <string name="downloading">Downloading… %1$d%%</string>
+    <string name="unpacking">Checking and unpacking…</string>
+    <string name="failed">It didn\'t work: %1$s</string>
+    <string name="hint">The first start takes a little longer. The dots at the bottom open keyboard, look and other options.</string>
+    <string name="fake_call">Pretend call to %1$s: nobody is really dialed</string>
+    <string name="p_keyboard">Keyboard</string>
+    <string name="p_pad_on">Show arrow keys</string>
+    <string name="p_pad_off">Hide arrow keys</string>
+    <string name="p_look">Phone look</string>
+    <string name="p_call">Pretend an incoming call</string>
+    <string name="p_restart">Restart Android m3</string>
+    <string name="p_wipe">Erase m3 data</string>
+    <string name="p_about">About</string>
+    <string name="wipe_ask">Contacts, settings and everything else inside m3 will be erased. This can\'t be undone.</string>
+    <string name="call_from">Incoming call from</string>
+    <string name="call_go">Ring</string>
+    <string name="about">Emulates an ARM926 processor and the 2007 "Goldfish" board. Web pages reach m3\'s browser through a gateway inside this app, which fetches them over HTTPS and simplifies them. Links inside m3 are shown as http.\n\nCalls are simulated. m3droid is not affiliated with Google.</string>
+    <string-array name="looks"><item>Full screen</item><item>Sooner (keyboard phone)</item><item>Red touch phone</item></string-array>
+</resources>

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.18)
+project(m3droid C)
+add_library(m3droid SHARED cpu.c dev.c net.c jni.c)
+target_compile_options(m3droid PRIVATE -O3 -fno-strict-aliasing -fomit-frame-pointer -Wall -Wno-parentheses -Wno-misleading-indentation -Wno-unused-label)
+target_link_libraries(m3droid log jnigraphics)
